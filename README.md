@@ -1,41 +1,55 @@
-# Shivayogi Akki — research portfolio
+# Shivayogi Akki: research portfolio
 
-A responsive static portfolio for robotics, reinforcement learning, and control research. Content is based on the local `scakki/README.md` and `scakki/assets/Shivayogi-Akki-Resume.pdf`.
+A static site for GitHub Pages: plain HTML, CSS and a little JavaScript. There is no build step, no framework and no third-party script, font or analytics.
 
-## Preview
-
-Open `index.html` directly in a browser. No build, installation, or network connection is needed for the layout and interactions.
-
-Alternatively, from this directory:
+## Run it locally
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:8000`.
+Then open http://127.0.0.1:8000. Opening `index.html` directly also works, but some browsers block video playback from `file://`.
 
 ## Files
 
-- `index.html`: content, accessible inline SVG illustrations, and native expandable project details.
-- `styles.css`: responsive layout, shared light/dark color tokens, local system fonts, and reduced-motion support.
-- `theme.js`: applies the saved or system theme before the page renders.
-- `script.js`: project filters, illustrative gait selector, and theme toggle. All projects remain readable without JavaScript.
-- `assets/Shivayogi-Akki-Resume.pdf`: downloadable resume.
+- `index.html`: the homepage (hero robot reel, selected research, project-by-area map, more projects, publications, background, contact).
+- `projects/*.html`: one page per project. They are written out by a small generator kept outside this repo (see "Editing project pages").
+- `styles.css`: all styling. Colour tokens are at the top, with light and dark themes.
+- `theme.js`: applies the saved or system theme before first paint.
+- `script.js`: the theme toggle, the hero robot picker, and playing videos only while they are on screen. With reduced motion, videos don't autoplay and show their controls instead.
+- `assets/media/`: compressed H.264 videos (`+faststart`) and poster JPEGs, grouped by project.
+- `assets/favicon.svg`.
 
-## Content and visuals
+## Rules for content
 
-Simulation and physical-robot results are identified in their project descriptions. Numerical comparisons come from the supplied resume. The navigation project omits the ambiguous “92% across 10 trials” statistic rather than interpreting it as a binary trial-success rate. Publications retain their existing DOI links.
+- Every figure carries a provenance tag: `.source.sim` (simulation), `.source.hw` (physical robot), `.source.ill` (illustration) or `.source.mock` (mock data). Don't publish an illustration without its tag.
+- Work under double-blind review is not on the site at all: no pages, videos, assets or mentions, until the review ends.
+- No external fonts, analytics or embedded widgets.
 
-The walk/run/skip biped poses are conceptual SVG illustrations, not recordings, policy outputs, or measured trajectories. Project summaries use a consistent layout: contribution, result and evaluation setting, tools, and expandable methods. No external fonts, analytics, generated media, or third-party activity widgets are required.
+## Editing project pages
 
-Sections follow a single reading order: research, publications, background and skills, then contact. A page index links to each section. Contact links provide direct email, LinkedIn, GitHub, Scholar, and ORCID access.
+Each project page is generated from a body file by `make_pages.py`, which adds the shared header, footer and "next project" link. The body files and the generator live in the working folder next to this repo (`../_work/pages/`), so drafts don't get published by accident. After editing a body file:
 
-## Color themes
+```sh
+python3 ../_work/pages/make_pages.py
+```
 
-Light mode uses slate text and teal accents on pale gray and white surfaces. Dark mode uses charcoal surfaces and mint accents, including the gait illustration. The header toggle remembers the choice in local storage. Without an explicit choice, the site follows the system color preference and responds to changes. If storage is unavailable, switching still works for the current page. With JavaScript disabled, CSS follows the system preference.
+For a quick text fix you can also edit `projects/*.html` directly. A later generator run will overwrite that edit unless you also make it in the body file.
 
-Browser checks cover 320, 390, 768, and 1440 pixel layouts; filters; gait selection; keyboard activation; expandable methods; reduced motion; and the no-JavaScript fallback. Theme checks cover system defaults, system changes, saved choices across reloads, and blocked storage.
+## Regenerating media
 
-## Publish
+The videos were rendered from the project repositories with scripts kept in `../_work/scripts/`, because they depend on private research code:
 
-Commit and push this repository to its publishing branch when ready. GitHub Pages should deploy from `main` at the repository root. Local changes do not publish themselves. The separate `scakki` GitHub profile is not modified by this redesign.
+- `rv_record.py`: records the rolac_viz dashboard in mock mode.
+
+Encode at 720 to 1120 px wide, with heights divisible by 16, CRF 27 to 31, `yuv420p` and `+faststart`.
+
+## Publishing
+
+GitHub Pages deploys from `main` at the repository root. The redesign is on the branch `redesign-2027`. To publish it, merge that branch into `main` and push. Nothing goes live until `main` is pushed.
+
+Before publishing, check:
+
+- Every page at 390, 768, 1024 and 1440 px, in both themes.
+- No horizontal scroll and no console errors.
+- All links work.

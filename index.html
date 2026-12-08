@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f8">
-  <title>Shivayogi Akki — Learning to move.</title>
-  <meta name="description" content="Shivayogi Akki researches reinforcement learning and control for legged robots at Binghamton University. Explore work in resilient locomotion, gait discovery, and robot autonomy.">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>Shivayogi Akki, robotics researcher: reinforcement learning, legged robots, manipulation, control</title>
+  <meta name="description" content="Shivayogi Akki is a Ph.D. candidate at Binghamton University working on reinforcement learning and control for robots: VLM-guided quadruped navigation, arm motion planning and torque control, and robot telemetry tools.">
   <link rel="canonical" href="https://scakki.github.io/">
-  <meta property="og:title" content="Shivayogi Akki — Learning to move.">
-  <meta property="og:description" content="Reinforcement learning. Legged robots. Control that adapts. Research and selected work by Shivayogi Akki.">
+  <meta property="og:title" content="Shivayogi Akki, robotics researcher">
+  <meta property="og:description" content="Reinforcement learning and control for robots: VLM-guided quadruped navigation, arm motion planning and torque control, and robot telemetry tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://scakki.github.io/">
+  <meta property="og:image" content="https://scakki.github.io/assets/media/go1/go1-benign.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -18,168 +20,207 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Shivayogi Akki, home">sa<span class="brand-dot">.</span><span class="wordmark-name">Shivayogi Akki</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Research</a><a href="#publications">Publications</a><a href="#about">Background</a>
-      <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
-      <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8.5 8.5 0 1 0 20 14Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-      <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7"/></svg>
-      <span>Dark mode</span>
-    </button>
+    <div class="wrap">
+      <a class="wordmark" href="#top">Shivayogi Akki</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#work">Research</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" title="Switch to dark mode" hidden>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8.5 8.5 0 1 0 20 14Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Dark</span>
+      </button>
+    </div>
   </header>
+
   <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Robotics researcher · Ph.D. candidate</p>
-        <h1 id="hero-title">Learning<br>to <span class="serif-word">move.</span></h1>
-        <p class="hero-description">I build learning and control systems that help legged robots move efficiently, adapt to faults, and navigate the world.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="assets/Shivayogi-Akki-Resume.pdf">View resume <span class="file-label">PDF ↗</span></a></div>
-        <div class="hero-affiliation"><span class="affiliation-mark" aria-hidden="true">↳</span><p><strong>RoLAC Lab · Binghamton University</strong><br>Reinforcement learning / control / legged robotics</p></div>
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div>
+        <p class="role">Ph.D. candidate in Electrical and Computer Engineering, Binghamton University<br>Robotics, Locomotion, and Applied Control (RoLAC) Lab</p>
+        <h1 id="hero-title">I teach robots to move, with reinforcement learning and control.</h1>
+        <p class="lede">I work across reinforcement learning, legged locomotion, manipulation and control, and VLM-driven autonomy, in MuJoCo and on Unitree hardware. Recent projects: a quadruped that navigates with a vision-language model, motion planning and torque control on a six-joint arm, and live telemetry for lab robots.</p>
+        <ul class="link-row">
+          <li><a class="button" href="#work">See the research</a></li>
+          <li><a href="https://github.com/scakki">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=E9TSr-QAAAAJ&amp;hl=en">Google Scholar</a></li>
+        </ul>
+        <p class="interests"><strong>Research interests:</strong> reinforcement learning, legged and humanoid locomotion, manipulation, model-based and learned control, vision-language models for robot autonomy. <strong>Open to Summer 2027 research and engineering internships.</strong></p>
       </div>
-      <figure class="motion-study" aria-labelledby="study-title study-caption">
-        <div class="study-topline"><span id="study-title">Study 01 / The mechanics of motion</span><span class="study-cross" aria-hidden="true">+</span></div>
-        <svg class="biped-illustration" viewBox="0 0 560 500" role="img" aria-labelledby="biped-title biped-desc">
-          <title id="biped-title">A schematic study of a walking biped</title>
-          <desc id="biped-desc">An articulated two-legged figure with joint markers, a center-of-mass guide, and a foot trajectory. Use the gait buttons below to explore illustrative poses.</desc>
-          <defs>
-            <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--diagram-grid)"/></pattern>
-            <linearGradient id="link-shade" x1="0" x2="1"><stop offset="0" stop-color="var(--robot-fill)"/><stop offset="1" stop-color="var(--robot-highlight)"/></linearGradient>
-            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="var(--accent)" stroke-width="1.5"/></marker>
-          </defs>
-          <rect x="24" y="18" width="512" height="447" fill="url(#dot-grid)"/>
-          <circle cx="287" cy="238" r="174" fill="none" stroke="var(--diagram-grid)"/>
-          <circle cx="287" cy="238" r="116" fill="none" stroke="var(--diagram-grid)" stroke-dasharray="3 7"/>
-          <path d="M287 46V430M95 238H493" stroke="var(--diagram-grid)" stroke-dasharray="4 6"/>
-          <path d="M58 429H510" stroke="var(--diagram-muted)"/>
-          <path d="M58 437H510" stroke="var(--diagram-grid)" stroke-dasharray="1 6"/>
-          <text x="61" y="458" class="diagram-label">GROUND PLANE</text><text x="460" y="458" class="diagram-label">x →</text>
-          <ellipse cx="284" cy="428" rx="105" ry="7" fill="var(--ink)" opacity=".055"/>
-          <path id="foot-trajectory" d="M170 418 Q250 321 377 418" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <g id="biped-body">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path id="back-limb" d="M283 247 L228 332 L180 416" stroke="var(--robot-back)" stroke-width="25"/>
-              <path id="back-limb-line" d="M283 247 L228 332 L180 416" stroke="var(--diagram-muted)" stroke-width="1.5"/>
-              <path id="back-foot" d="M173 423H209" stroke="var(--diagram-muted)" stroke-width="9"/>
-              <circle id="back-knee" cx="228" cy="332" r="8" fill="var(--surface-soft)" stroke="var(--diagram-muted)" stroke-width="2"/>
-            </g>
-            <g>
-              <path d="M265 131 Q283 120 302 130 L314 221 Q313 246 289 256 L263 246 Q252 235 254 215Z" fill="url(#link-shade)" stroke="var(--robot-outline)" stroke-width="2"/>
-              <path d="M273 141 L264 218M295 139L305 216" fill="none" stroke="var(--diagram-muted)"/>
-              <rect x="270" y="95" width="29" height="32" rx="10" fill="var(--robot-fill)" stroke="var(--robot-outline)" stroke-width="2"/>
-              <path d="M275 106H294" stroke="var(--accent)" stroke-width="3"/>
-              <path d="M262 150L238 205L245 249" fill="none" stroke="var(--robot-outline)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M301 150L326 199L357 176" fill="none" stroke="var(--robot-back)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="263" cy="151" r="8" fill="var(--surface)" stroke="var(--robot-outline)" stroke-width="2"/>
-              <circle cx="238" cy="205" r="6" fill="var(--surface)" stroke="var(--robot-outline)" stroke-width="2"/>
-              <path d="M271 178H296M270 184H297M269 190H298" stroke="var(--diagram-muted)"/>
-            </g>
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path id="front-limb" d="M283 247 L325 330 L355 412" stroke="var(--robot-outline)" stroke-width="30"/>
-              <path id="front-limb-fill" d="M283 247 L325 330 L355 412" stroke="var(--robot-fill)" stroke-width="25"/>
-              <path id="front-limb-line" d="M283 247 L325 330 L355 412" stroke="var(--diagram-muted)" stroke-width="1.5"/>
-              <path id="front-foot" d="M348 419H384" stroke="var(--robot-outline)" stroke-width="11"/>
-              <circle id="front-knee" cx="325" cy="330" r="12" fill="var(--surface)" stroke="var(--robot-outline)" stroke-width="2"/>
-              <circle id="front-knee-center" cx="325" cy="330" r="4" fill="var(--accent)"/>
-            </g>
-            <circle cx="283" cy="247" r="18" fill="var(--accent)"/>
-            <circle cx="283" cy="247" r="7" fill="none" stroke="var(--on-accent)" stroke-width="1.5"/>
-            <path d="M271 247H295M283 235V259" stroke="var(--on-accent)" stroke-width="1"/>
-          </g>
-          <g fill="none" stroke="var(--accent)" stroke-width="1"><path d="M305 247H421L442 226"/><path d="M323 130H377L395 111"/><path d="M144 359L112 326H71"/><path d="M171 388H221" marker-end="url(#arrow)"/></g>
-          <text x="397" y="101" class="diagram-label blue-label">LEARNED CONTROL</text><text x="432" y="218" class="diagram-label blue-label">BALANCE</text><text x="57" y="315" class="diagram-label blue-label">ADAPTATION</text><text x="54" y="51" class="diagram-label">y ↑</text><text x="452" y="51" class="diagram-label">FIG. 01</text>
-        </svg>
-        <div class="study-bottom"><div class="gait-switch" role="group" aria-label="Choose an illustrative gait" hidden><button type="button" data-gait="walk" aria-pressed="true">Walk</button><button type="button" data-gait="run" aria-pressed="false">Run</button><button type="button" data-gait="skip" aria-pressed="false">Skip</button></div><span class="study-index" aria-hidden="true">01 — 03</span></div>
-        <figcaption id="study-caption"><span id="gait-description" aria-live="polite">Walking · alternating steps with ground support.</span><span class="illustration-note">Illustrative poses, not a simulation or policy rollout.</span></figcaption>
+
+      <figure class="reel-figure" aria-labelledby="reel-caption-full">
+        <div class="reel-stage">
+          <video data-loop autoplay muted playsinline preload="metadata" width="720" height="406"
+                 poster="assets/media/go1/go1-benign.jpg" src="assets/media/go1/go1-benign.mp4"
+                 aria-label="Physical Unitree Go1 in a lab, exploring with its VLM planner until it finds the exit, with the planner's screen shown in the corner."></video>
+        </div>
+        <div class="reel-picker" role="group" aria-label="Choose a robot to watch">
+          <button class="reel-option" type="button" aria-pressed="true" data-src="assets/media/go1/go1-benign.mp4" data-poster="assets/media/go1/go1-benign.jpg" data-source="Physical robot" data-kind="hw" data-label="Physical Unitree Go1 in a lab, exploring with its VLM planner until it finds the exit, with the planner's screen shown in the corner." data-caption="A Go1 quadruped explores a lab and finds the exit, with a vision-language model choosing where to look next.">
+            <span class="name">Go1 quadruped</span><span class="kind">VLM navigation</span>
+          </button>
+          <button class="reel-option" type="button" aria-pressed="false" data-src="assets/media/d1/d1-hardware-replay.mp4" data-poster="assets/media/d1/d1-hardware-replay.jpg" data-source="Physical robot, logged encoders" data-kind="hw" data-label="Model of the Unitree D1 arm posed from the real arm's logged joint angles while it traced a circle, with desired path, tool error and joint angle plots." data-caption="The D1 arm model posed from the real arm's logged joint angles as it traces a circle, next to the planned path and the tracking error.">
+            <span class="name">D1 arm</span><span class="kind">Planning and control</span>
+          </button>
+          <button class="reel-option" type="button" aria-pressed="false" data-src="assets/media/rolacviz/rolacviz-d1-mock.mp4" data-poster="assets/media/rolacviz/rolacviz-d1-mock.jpg" data-source="Mock data, no robot" data-kind="mock" data-label="The rolac_viz D1 dashboard in mock mode: a 3D arm model, end-effector pose and a per-joint table with noise metrics, updating live." data-caption="rolac_viz, my lab's live telemetry dashboard, running in its built-in mock mode.">
+            <span class="name">Telemetry</span><span class="kind">rolac_viz dashboard</span>
+          </button>
+        </div>
+        <figcaption id="reel-caption-full"><span class="source hw" id="reel-source">Physical robot</span> <span id="reel-caption">A Go1 quadruped explores a lab and finds the exit, with a vision-language model choosing where to look next.</span></figcaption>
       </figure>
     </section>
-    <nav class="page-index wrap" aria-label="On this page">
-      <span class="eyebrow">Explore</span><a href="#work">01 <span>Research</span></a><a href="#publications">02 <span>Publications</span></a><a href="#about">03 <span>Background & skills</span></a><a href="#contact">04 <span>Contact</span></a>
-    </nav>
-    <section class="wrap section-space" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / Research</p><h2 id="work-title">Selected projects</h2></div><p class="section-intro">What I built, what I tested, and what changed.</p></div>
-      <div class="work-toolbar"><div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All work <span>05</span></button><button type="button" data-filter="locomotion" aria-pressed="false">Locomotion</button><button type="button" data-filter="autonomy" aria-pressed="false">Autonomy</button><button type="button" data-filter="industrial" aria-pressed="false">Industrial</button></div><p class="project-count" aria-live="polite">5 selected projects</p></div>
-      <div class="project-grid">
-        <article class="project" data-category="locomotion" id="project-g1" aria-labelledby="project-g1-title">
-          <span class="project-number" aria-hidden="true">01</span>
-          <div class="project-content">
-            <p class="project-meta">2026 · RoLAC Lab</p>
-            <h3 id="project-g1-title">Fault-tolerant humanoid locomotion</h3>
-            <p>I developed SAC controllers and torque limits for a 23-DoF Unitree G1, helping it keep moving under joint-lock faults.</p>
-            <div class="tags"><span>Unitree G1</span><span>SAC</span><span>MuJoCo</span></div>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected research</h2>
+        <p>Each project has its own page with videos and a short account of how it works.</p>
+      </div>
+
+      <article class="feature" aria-labelledby="f-go1">
+        <figure class="media">
+          <video data-loop muted playsinline preload="none" width="720" height="406" poster="assets/media/go1/go1-attack.jpg" src="assets/media/go1/go1-attack.mp4"
+                 aria-label="Physical Unitree Go1 in a lab, redirected toward a person by a backdoor attack on its VLM planner, with the planner's screen shown."></video>
+          <figcaption><span class="source hw">Physical robot</span> A hidden backdoor, triggered when the camera sees a person, makes the robot abandon its goal and walk toward them.</figcaption>
+        </figure>
+        <div>
+          <p class="meta">2025, RoLAC Lab, Unitree Go1</p>
+          <h3 id="f-go1"><a href="projects/go1-vlm-navigation.html">VLM-guided navigation and its failure modes</a></h3>
+          <p class="summary">A vision-language model picks where a Go1 should explore, A* plans the path, and a learned gait walks it. I built the perception, planning and learned-locomotion stack on the physical robot, then tested how a backdoor attack on the VLM can redirect it.</p>
+          <div class="evidence">
+            <span class="stat">Go1</span>
+            <p>LiDAR SLAM, RGB-D object detection, VLM goal selection, A* and an RL gait, evaluated on hardware.</p>
           </div>
-          <div class="project-result"><span class="result-setting">Simulation</span><strong>72%</strong><p>Walking success under two joint locks</p></div>
-          <details><summary aria-label="Methods and results: Fault-tolerant humanoid locomotion">Methods & results <span aria-hidden="true">+</span></summary><div class="case-detail"><p><strong>Challenge.</strong> Joint locks change what movements are physically possible. A controller must adapt while managing actuator loads.</p><p><strong>Results.</strong> Two-lock walking success increased from 0% to 72%. With a hip locked, torque limits reduced peak torque by 26%. A separate crawling policy achieved 92.5% survival with forward progress under three knee/ankle locks, with hips free.</p><p class="context-note">RoLAC Lab · August–September 2026. These are simulation results under distinct fault conditions.</p><a class="text-link" href="mailto:sakki@binghamton.edu?subject=Discussing%20fault-tolerant%20locomotion">Discuss this work ↗</a></div></details>
-        </article>
-        <article class="project" data-category="locomotion" id="project-gaits" aria-labelledby="project-gaits-title">
-          <span class="project-number" aria-hidden="true">02</span>
-          <div class="project-content">
-            <p class="project-meta">2025–present · NASA-funded</p>
-            <h3 id="project-gaits-title">Human locomotion &amp; gait discovery</h3>
-            <p>I built a compliant planar biped and a learning pipeline in which walking, running, and skipping emerge from one gait-agnostic reward.</p>
-            <div class="tags"><span>Biomechanics</span><span>SAC</span><span>Gymnasium</span></div>
+          <a class="more-link" href="projects/go1-vlm-navigation.html">Read the project</a>
+          <ul class="tags" aria-label="Methods and tools"><li>VLM</li><li>ROS 2</li><li>Velodyne VLP-16</li><li>RealSense</li></ul>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-d1">
+        <figure class="media">
+          <video data-loop muted playsinline preload="none" width="960" height="360" poster="assets/media/d1/d1-demo-sim.jpg" src="assets/media/d1/d1-demo-sim.mp4"
+                 aria-label="Simulated Unitree D1 arm moving its tool through seven waypoints held perpendicular to a curved workpiece."></video>
+          <figcaption><span class="source sim">Simulation</span> Seven waypoints held perpendicular to a cylindrical workpiece, under computed-torque control.</figcaption>
+        </figure>
+        <div>
+          <p class="meta">Fall 2026, course project, Unitree D1-550 arm</p>
+          <h3 id="f-d1"><a href="projects/d1-arm.html">Motion planning and computed-torque tracking on a six-joint arm</a></h3>
+          <p class="summary">A full manipulation pipeline from inverse kinematics to a trajectory to torque control, with an error budget for every stage, then replayed on the physical arm to see where hardware departs from the model.</p>
+          <div class="evidence">
+            <span class="stat">IK to torque</span>
+            <p>damped least-squares IK, cubic joint trajectories and two computed-torque controllers, compared in MuJoCo and on hardware.</p>
           </div>
-          <div class="project-result"><span class="result-setting">Simulation</span><strong>3 gaits</strong><p>One reward, without gait labels</p></div>
-          <details><summary aria-label="Methods and results: Human locomotion &amp; gait discovery">Methods & results <span aria-hidden="true">+</span></summary><div class="case-detail"><p><strong>Approach.</strong> A 9-DoF model in MuJoCo learns with a single gait-agnostic reward, without reference trajectories.</p><p><strong>Evaluation.</strong> Frozen controllers achieved 100% fall-free trials across the three gaits, with 0.07–0.26 m/s velocity-tracking RMSE and 0.44–0.84 mechanical cost of transport.</p><p><strong>Next.</strong> An 18-muscle-actuator model for studying efficient movement in Earth and lunar gravity.</p><p class="context-note">RoLAC Lab · June 2025–present · NASA-funded. Results refer to evaluated simulation trials.</p><a class="text-link" href="mailto:sakki@binghamton.edu?subject=Discussing%20gait%20discovery">Discuss this work ↗</a></div></details>
-        </article>
-        <article class="project" data-category="autonomy" id="project-go1" aria-labelledby="project-go1-title">
-          <span class="project-number" aria-hidden="true">03</span>
-          <div class="project-content">
-            <p class="project-meta">2025 · RoLAC Lab</p>
-            <h3 id="project-go1-title">Language-guided robot navigation</h3>
-            <p>I integrated VLM–RL control, LiDAR, RGB-D perception, and A* planning on a physical Go1, then evaluated prompt-injection susceptibility.</p>
-            <div class="tags"><span>VLM / RL</span><span>ROS</span><span>RealSense</span></div>
+          <a class="more-link" href="projects/d1-arm.html">Read the project</a>
+          <ul class="tags" aria-label="Methods and tools"><li>Manipulation</li><li>Computed-torque control</li><li>MuJoCo</li><li>Unitree SDK</li></ul>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-rv">
+        <figure class="media">
+          <video data-loop muted playsinline preload="none" width="1120" height="666" poster="assets/media/rolacviz/rolacviz-d1-mock.jpg" src="assets/media/rolacviz/rolacviz-d1-mock.mp4"
+                 aria-label="The rolac_viz D1 page in mock mode: a 3D arm model, end-effector pose, arm status and a per-joint table with noise metrics, updating live."></video>
+          <figcaption><span class="source mock">Mock data, no robot</span> The D1 page in the app's built-in mock mode. With an arm connected, it shows the arm's reported joint angles.</figcaption>
+        </figure>
+        <div>
+          <p class="meta">2026, RoLAC Lab tooling, Unitree D1 arm and Go2</p>
+          <h3 id="f-rv"><a href="projects/rolac-viz.html">rolac_viz: live robot telemetry in the browser</a></h3>
+          <p class="summary">When a controller misbehaves on hardware, the first question is whether the robot, the network or the code is at fault. rolac_viz puts the evidence on one page: per-joint servo noise for the arm; IMU, foot pressure, LiDAR and camera for the quadruped; and a recorder that replays any session later.</p>
+          <div class="evidence">
+            <span class="stat">2 robots</span>
+            <p>D1 arm and Go2 quadruped, read over DDS by a small C++ bridge and served to three.js pages by a Python app.</p>
           </div>
-          <div class="project-result"><span class="result-setting">Physical robot</span><strong>Go1</strong><p>Perception, planning &amp; learned control</p></div>
-          <details><summary aria-label="Methods and results: Language-guided robot navigation">Methods & results <span aria-hidden="true">+</span></summary><div class="case-detail"><p><strong>System.</strong> Perception and mapping inform high-level goal selection; path planning connects those goals to learned locomotion.</p><p><strong>Evaluation.</strong> Navigation experiments measured task completion and completion time across randomized physical-robot trials. Security experiments tested redirection without changing VLM weights or training data.</p><p><strong>Why it matters.</strong> A robot can execute a route successfully while following the wrong high-level instruction. Evaluating autonomy means examining the whole perception-to-action chain.</p><p class="context-note">RoLAC Lab · January–March 2025 · Physical robot experiments.</p><a class="text-link" href="mailto:sakki@binghamton.edu?subject=Discussing%20Go1%20autonomy">Discuss this work ↗</a></div></details>
-        </article>
-        <article class="project" data-category="locomotion" id="project-benchmark" aria-labelledby="project-benchmark-title">
-          <span class="project-number" aria-hidden="true">04</span>
-          <div class="project-content">
-            <p class="project-meta">2023–2024 · NSF-funded</p>
-            <h3 id="project-benchmark-title">MPC vs. reinforcement learning</h3>
-            <p>I built a matched benchmark for PPO and predictive-sampling MPC, comparing efficiency and disturbance recovery under identical conditions.</p>
-            <div class="tags"><span>PPO</span><span>MPC</span><span>MuJoCo</span></div>
-          </div>
-          <div class="project-result"><span class="result-setting">Simulation</span><strong>41%</strong><p>Lower mechanical cost of transport with PPO</p></div>
-          <details><summary aria-label="Methods and results: MPC vs. reinforcement learning">Methods & results <span aria-hidden="true">+</span></summary><div class="case-detail"><p><strong>Method.</strong> A 12-DoF Go1 at 0.5 m/s, with identical terrain and disturbance conditions for both controllers.</p><p><strong>Results.</strong> Mechanical cost of transport was 1.768 for PPO versus 2.993 for MPC. Disturbance recovery was 0.25–0.33 s faster for PPO.</p><p class="context-note">Michigan Technological University · August 2023–March 2024 · NSF-funded. Published in 2025; findings apply to the benchmark conditions.</p><a class="text-link" href="https://github.com/RoLACLab/mpc-and-rl-benchmark">Explore the code ↗</a></div></details>
-        </article>
-        <article class="project" data-category="industrial" id="project-industrial" aria-labelledby="project-industrial-title">
-          <span class="project-number" aria-hidden="true">05</span>
-          <div class="project-content">
-            <p class="project-meta">2023 · Michigan Tech</p>
-            <h3 id="project-industrial-title">Hardware-in-the-loop assembly</h3>
-            <p>I connected an Allen-Bradley PLC to a simulated FANUC assembly cell and developed ladder logic and an HMI for production control.</p>
-            <div class="tags"><span>FANUC</span><span>PLC</span><span>RoboGuide</span></div>
-          </div>
-          <div class="project-result"><span class="result-setting">Hardware-in-the-loop</span><strong>3 robots</strong><p>Two conveyors in a PLC-connected cell</p></div>
-          <details><summary aria-label="Methods and results: Hardware-in-the-loop assembly">Methods & results <span aria-hidden="true">+</span></summary><div class="case-detail"><p>I configured PLC–robot I/O, built RSLogix 5000 ladder logic, and developed a FactoryTalk HMI for production control. The RoboGuide cell modeled pick-and-place and welding operations for car-door assembly.</p><p class="context-note">Course project · Michigan Technological University · March–April 2023. Presented at REM 2024.</p><a class="text-link" href="https://doi.org/10.1109/REM63063.2024.10735684">Read the paper ↗</a></div></details>
-        </article>
+          <a class="more-link" href="projects/rolac-viz.html">Read the project</a>
+          <ul class="tags" aria-label="Methods and tools"><li>C++</li><li>unitree_sdk2 / DDS</li><li>Python</li><li>three.js</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="section wrap" id="areas" aria-labelledby="areas-title">
+      <div class="section-head">
+        <h2 id="areas-title">What each project covers</h2>
+        <p>A quick way to find the work closest to your team's.</p>
+      </div>
+      <div class="areas-scroll">
+        <table class="areas">
+          <thead><tr><th scope="col">Project</th><th scope="col"><span>Reinforcement learning</span></th><th scope="col"><span>Legged locomotion</span></th><th scope="col"><span>Manipulation</span></th><th scope="col"><span>Control</span></th><th scope="col"><span>VLM and perception</span></th><th scope="col"><span>Physical robot</span></th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><a href="projects/go1-vlm-navigation.html">VLM-guided Go1 navigation</a></th><td data-area="Reinforcement learning" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Legged locomotion" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Manipulation"></td><td data-area="Control"></td><td data-area="VLM and perception" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Physical robot" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td></tr>
+          <tr><th scope="row"><a href="projects/d1-arm.html">Six-joint arm planning and control</a></th><td data-area="Reinforcement learning"></td><td data-area="Legged locomotion"></td><td data-area="Manipulation" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Control" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="VLM and perception"></td><td data-area="Physical robot" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td></tr>
+          <tr><th scope="row"><a href="https://github.com/RoLACLab/mpc-and-rl-benchmark">MPC vs. RL for quadrupeds</a></th><td data-area="Reinforcement learning" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Legged locomotion" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="Manipulation"></td><td data-area="Control" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td><td data-area="VLM and perception"></td><td data-area="Physical robot"></td></tr>
+          <tr><th scope="row"><a href="projects/rolac-viz.html">rolac_viz telemetry dashboards</a></th><td data-area="Reinforcement learning"></td><td data-area="Legged locomotion"></td><td data-area="Manipulation"></td><td data-area="Control"></td><td data-area="VLM and perception"></td><td data-area="Physical robot" class="y"><span aria-hidden="true"></span><span class="visually-hidden">yes</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
-    <section class="publications-section wrap section-space" id="publications" aria-labelledby="publications-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / Publications</p><h2 id="publications-title">Selected writing</h2></div><a class="text-link" href="https://scholar.google.com/citations?user=E9TSr-QAAAAJ&amp;hl=en">All work on Google Scholar ↗</a></div>
-<div class="publication-list">
-<article class="publication"><span class="publication-number">01</span><div><p class="publication-venue">IEEE Access · 2025</p><h3><a href="https://doi.org/10.1109/ACCESS.2025.3582523">Benchmarking Model Predictive Control and Reinforcement Learning-Based Control for Legged Robot Locomotion in MuJoCo Simulation<span aria-hidden="true">↗</span></a></h3><p class="publication-authors"><strong>S. Akki</strong> and T. Chen</p></div></article>
-<article class="publication"><span class="publication-number">02</span><div><p class="publication-venue">Springer · 2025</p><h3><a href="https://doi.org/10.1007/978-3-032-33701-6_7">Silent Sabotage: Internal State Triggered Backdoor Attacks on LLM-Powered Robotic Systems<span aria-hidden="true">↗</span></a></h3><p class="publication-authors">D. Obidov, <strong>S. Akki</strong>, T. Chen, and K. Yang</p></div></article>
-<article class="publication"><span class="publication-number">03</span><div><p class="publication-venue">Nonlinear Dynamics · 2025</p><h3><a href="https://doi.org/10.1007/s11071-025-11736-6">FractionalNet: A Symmetric Neural Network to Compute Fractional-Order Derivatives<span aria-hidden="true">↗</span></a></h3><p class="publication-authors">D. Biligiri, J. A. Smitterberg, <strong>S. Akki</strong>, B. Goodwine, and T. Chen</p></div></article>
-<article class="publication"><span class="publication-number">04</span><div><p class="publication-venue">Research and Education in Mechatronics · 2024</p><h3><a href="https://doi.org/10.1109/REM63063.2024.10735684">Hardware-in-the-Loop Simulation of a Programmable Logic Controller, Industrial Robots and Conveyor Systems Using RoboGuide<span aria-hidden="true">↗</span></a></h3><p class="publication-authors">N. Rawashdeh, R. Bondalapati, P. Patil, G. S. Ajmani, and <strong>S. Akki</strong></p></div></article>
-</div>
-    </section>
-    <section class="about-section wrap section-space" id="about" aria-labelledby="about-title">
-      <div class="section-heading"><div><p class="eyebrow">03 / Background</p><h2 id="about-title">About & expertise</h2></div><a class="text-link" href="assets/Shivayogi-Akki-Resume.pdf">Full resume <span class="file-label">PDF ↗</span></a></div>
-      <div class="background-grid">
-        <div class="background-panel"><h3>Research focus</h3><p class="about-lead">I’m Shivayogi Akki, a Ph.D. candidate in Electrical and Computer Engineering at Binghamton University.</p><p>In the <a href="https://github.com/RoLACLab">Robotics, Locomotion, and Applied Control Lab</a>, I study reinforcement learning and control for legged robots. My current work explores efficient movement across Earth and lunar gravity.</p><p>My background connects mechanical engineering, mechatronics, and control—from the learning algorithm to the machine that has to move.</p><p class="personal-note"><strong>Outside the lab</strong>Chess, basketball, digital art, and music.</p></div>
-        <div class="background-panel"><h3>Education</h3><div class="education"><div><span>Expected May 2028</span><p><strong>Ph.D. · Electrical &amp; Computer Engineering</strong>Binghamton University, SUNY<br/><small>Prior doctoral research at Michigan Technological University</small></p></div><div><span>2022 — 2023</span><p><strong>M.S. · Mechatronics, Robotics &amp; Automation</strong>Michigan Technological University</p></div><div><span>2017 — 2021</span><p><strong>B.S. · Mechanical Engineering</strong>Visveswaraya Technological University · JSSATE</p></div></div></div>
+
+    <section class="section wrap" aria-labelledby="more-title">
+      <div class="section-head">
+        <h2 id="more-title">More projects</h2>
       </div>
-      <div class="skills-panel"><h3>Technical toolkit</h3><div class="toolkit-groups"><div><h3>Code &amp; learning</h3><p>Python · C++ · MATLAB · PyTorch<br/>Stable-Baselines3 · Gymnasium · Git · Linux</p></div><div><h3>Simulation &amp; robotics</h3><p>MuJoCo · ROS · Isaac Gym<br/>Unitree Go1 / G1 · RealSense · Jetson Nano</p></div><div><h3>Industrial systems</h3><p>FANUC · RoboGuide · Allen-Bradley PLCs<br/>RSLogix 5000 · FactoryTalk · EtherNet/IP</p></div></div></div>
+      <table class="index">
+        <thead><tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col">Setting</th></tr></thead>
+        <tbody>
+          <tr><td>2023–2024</td><td><p class="title"><a href="https://github.com/RoLACLab/mpc-and-rl-benchmark">MPC vs. reinforcement learning for quadruped locomotion</a></p><p class="desc">A matched MuJoCo benchmark of PPO and predictive-sampling MPC on a 12-DoF Go1 at 0.5 m/s. PPO had 41% lower mechanical cost of transport (1.768 vs 2.993) and recovered from disturbances 0.25–0.33 s faster.</p></td><td>Michigan Tech, NSF-funded, IEEE Access 2025</td></tr>
+          <tr><td>2023</td><td><p class="title"><a href="https://doi.org/10.1109/REM63063.2024.10735684">Hardware-in-the-loop assembly cell</a></p><p class="desc">An Allen-Bradley PLC connected to a simulated FANUC car-door cell: three robots and two conveyors, with ladder logic and a FactoryTalk HMI.</p></td><td>Michigan Tech course project, REM 2024</td></tr>
+        </tbody>
+      </table>
     </section>
-    <section class="contact-section wrap section-space" id="contact" aria-labelledby="contact-title">
-      <div class="contact-panel"><div><p class="eyebrow"><span class="status-dot"></span>04 / Open to robotics opportunities</p><h2 id="contact-title">Let’s build something<br>that moves.</h2><p>Hiring in robotics, learning, or control? I’d love to hear<br class="desktop-break"> about the problems your team is solving.</p></div><div class="contact-actions"><a class="button button-dark" href="mailto:sakki@binghamton.edu?subject=Robotics%20opportunity">Start a conversation ↗</a><a href="mailto:sakki@binghamton.edu">sakki@binghamton.edu</a><span>Johnson City, New York</span></div></div>
-      <div class="contact-links"><a href="https://www.linkedin.com/in/shivayogi-akki/">LinkedIn ↗</a><a href="https://github.com/scakki">GitHub ↗</a><a href="https://orcid.org/0009-0001-3502-3590">ORCID ↗</a><a href="assets/Shivayogi-Akki-Resume.pdf" download>Download resume ↓</a></div>
+
+    <section class="section wrap" id="publications" aria-labelledby="pub-title">
+      <div class="section-head">
+        <h2 id="pub-title">Publications</h2>
+        <p><a href="https://scholar.google.com/citations?user=E9TSr-QAAAAJ&amp;hl=en">Full list on Google Scholar</a></p>
+      </div>
+      <ol class="pubs">
+        <li><span class="venue">IEEE Access, 2025</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2025.3582523">Benchmarking Model Predictive Control and Reinforcement Learning-Based Control for Legged Robot Locomotion in MuJoCo Simulation</a></h3><p class="authors"><strong>S. Akki</strong> and T. Chen</p></div></li>
+        <li><span class="venue">Springer, 2025</span><div><h3><a href="https://doi.org/10.1007/978-3-032-33701-6_7">Silent Sabotage: Internal State Triggered Backdoor Attacks on LLM-Powered Robotic Systems</a></h3><p class="authors">D. Obidov, <strong>S. Akki</strong>, T. Chen, and K. Yang</p></div></li>
+        <li><span class="venue">Nonlinear Dynamics, 2025</span><div><h3><a href="https://doi.org/10.1007/s11071-025-11736-6">FractionalNet: A Symmetric Neural Network to Compute Fractional-Order Derivatives</a></h3><p class="authors">D. Biligiri, J. A. Smitterberg, <strong>S. Akki</strong>, B. Goodwine, and T. Chen</p></div></li>
+        <li><span class="venue">REM, 2024</span><div><h3><a href="https://doi.org/10.1109/REM63063.2024.10735684">Hardware-in-the-Loop Simulation of a Programmable Logic Controller, Industrial Robots and Conveyor Systems Using RoboGuide</a></h3><p class="authors">N. Rawashdeh, R. Bondalapati, P. Patil, G. S. Ajmani, and <strong>S. Akki</strong></p></div></li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="background" aria-labelledby="bg-title">
+      <div class="section-head"><h2 id="bg-title">Background</h2></div>
+      <div class="about">
+        <div class="prose">
+          <p>I'm a Ph.D. candidate in Electrical and Computer Engineering at Binghamton University, working in the RoLAC Lab, after earlier doctoral research at Michigan Technological University.</p>
+          <p>My path runs from mechanical engineering through mechatronics to learning-based control, so I tend to start from the machine: its dynamics, actuator limits and contact, then the learning problem on top.</p>
+          <p>Day to day that means writing MuJoCo environments and reward ledgers, running seed and parameter sweeps on a Slurm cluster, auditing results before believing them, and bringing controllers to Unitree hardware.</p>
+        </div>
+        <div>
+          <h3 class="subhead">Education</h3>
+          <ol class="timeline">
+            <li><span>Expected May 2028</span><div><strong>Ph.D., Electrical and Computer Engineering</strong><small>Binghamton University, SUNY. Prior doctoral research at Michigan Technological University.</small></div></li>
+            <li><span>2022–2023</span><div><strong>M.S., Mechatronics, Robotics and Automation</strong><small>Michigan Technological University</small></div></li>
+            <li><span>2017–2021</span><div><strong>B.S., Mechanical Engineering</strong><small>Visveswaraya Technological University, JSSATE</small></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="toolkit">
+        <div><h3>Learning and control</h3><ul><li>PyTorch, Stable-Baselines3, RL Zoo</li><li>SAC, PPO, reward design</li><li>MPC, computed-torque control</li><li>Inverse kinematics, trajectory generation</li></ul></div>
+        <div><h3>Simulation and middleware</h3><ul><li>MuJoCo, Gymnasium</li><li>Isaac Gym</li><li>ROS, ROS 2, Gazebo</li><li>Unitree SDK2 / DDS</li></ul></div>
+        <div><h3>Robots and sensors</h3><ul><li>Unitree Go1, Go2, D1 arm</li><li>Velodyne VLP-16, RealSense</li><li>Jetson Nano</li><li>FANUC, Allen-Bradley PLCs</li></ul></div>
+        <div><h3>Engineering</h3><ul><li>Python, C++, MATLAB</li><li>Linux, Git, Slurm HPC</li><li>NumPy, pandas, Matplotlib</li><li>RoboGuide, RSLogix 5000</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Working on legged robots, learning or control?</h2>
+          <p>I'd like to hear about the problems your team is solving, especially for Summer 2027 internships. LinkedIn is the quickest way to reach me.</p>
+          <p><a class="button" href="https://www.linkedin.com/in/shivayogi-akki/">Message me on LinkedIn</a></p>
+        </div>
+        <ul class="contact-list">
+          <li><span>GitHub</span><a href="https://github.com/scakki">github.com/scakki</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/shivayogi-akki/">in/shivayogi-akki</a></li>
+          <li><span>Scholar</span><a href="https://scholar.google.com/citations?user=E9TSr-QAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><span>ORCID</span><a href="https://orcid.org/0009-0001-3502-3590">0009-0001-3502-3590</a></li>
+          <li><span>Location</span>Johnson City, New York</li>
+        </ul>
+      </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><a class="wordmark" href="#home" aria-label="Back to top">sa<span class="brand-dot">.</span></a><p>© 2026 Shivayogi Akki</p><a href="#home">Back to top ↑</a></footer>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Shivayogi Akki. Figures are labeled as simulation replays, physical-robot recordings, illustrations or mock data.</p><a href="#top">Back to top</a></div>
+  </footer>
 </body>
 </html>

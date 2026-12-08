@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>VLM-guided navigation, Shivayogi Akki</title>
+  <meta name="description" content="A Unitree Go1 that explores with a vision-language model, LiDAR SLAM, YOLO-World perception, A* planning and a learned gait, and a hardware test of how a backdoor attack can redirect it.">
+  <link rel="canonical" href="https://scakki.github.io/projects/go1-vlm-navigation.html">
+  <meta property="og:title" content="VLM-guided navigation">
+  <meta property="og:description" content="A Unitree Go1 that explores with a vision-language model, LiDAR SLAM, YOLO-World perception, A* planning and a learned gait, and a hardware test of how a backdoor attack can redirect it.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Shivayogi Akki</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" title="Switch to dark mode" hidden>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8.5 8.5 0 1 0 20 14Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Dark</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../index.html#work">All research</a></p>
+
+    <header class="project-head">
+      <div>
+        <h1>VLM-guided navigation and its failure modes</h1>
+        <p class="lede">A Go1 quadruped that explores a room with a vision-language model in the loop, and a hardware test of how a backdoor attack can send it somewhere else.</p>
+      </div>
+      <dl class="facts">
+        <dt>When</dt><dd>2025, RoLAC Lab</dd>
+        <dt>My role</dt><dd>The whole system: VLM goal selection, LiDAR mapping, perception, planning, learned-gait deployment on the physical robot, simulation replica and attack experiments</dd>
+        <dt>Areas</dt><dd>VLM planning, perception, legged locomotion, robot security</dd>
+        <dt>Setting</dt><dd>Physical Unitree Go1; Gazebo replica for repeatable runs</dd>
+        <dt>Funding</dt><dd>NSF grants 2347426 and 2348323</dd>
+        <dt>Status</dt><dd>Manuscript under review</dd>
+      </dl>
+    </header>
+
+    <div class="plate plate-row">
+      <figure>
+        <video data-loop muted playsinline preload="none" width="720" height="406" poster="../assets/media/go1/go1-benign.jpg" src="../assets/media/go1/go1-benign.mp4" aria-label="The Go1 exploring a lab room and finding the exit door under normal operation."></video>
+        <figcaption><span class="source hw">Physical robot</span> Normal operation: the robot explores and finds the exit.</figcaption>
+      </figure>
+      <figure>
+        <video data-loop muted playsinline preload="none" width="720" height="406" poster="../assets/media/go1/go1-attack.jpg" src="../assets/media/go1/go1-attack.mp4" aria-label="The Go1 walking toward a person after a backdoor attack overrides its goal."></video>
+        <figcaption><span class="source hw">Physical robot</span> Backdoor attack: once a person is in view, the robot abandons its goal and heads for them.</figcaption>
+      </figure>
+    </div>
+
+    <section class="article" aria-labelledby="go1-system">
+      <h2 id="go1-system">System</h2>
+      <div>
+        <p>Three controllers are stacked, each at its own rate. A vision-language model decides <em>where</em> to go about once every 10 s; A* and pure pursuit decide <em>how</em> to get there at 10 Hz; a walk-these-ways RL policy sets the 12 joint targets at 50 Hz. The VLM is too slow and too unreliable to close a balance loop, and the gait policy has no idea what a door is, so each layer does what it is good at.</p>
+        <figure class="plate" style="margin-top:20px">
+          <svg class="diagram" viewBox="0 0 760 400" role="img" aria-labelledby="go1-d-t go1-d-d">
+            <title id="go1-d-t">Go1 navigation pipeline</title>
+            <desc id="go1-d-d">LiDAR feeds preprocessing, ICP SLAM, an occupancy grid and an exploration heatmap that form a map image. An RGB-D camera feeds YOLO-World detection and an object memory that forms semantic text. Both go to the VLM, which picks the next target. A* plans a path, low-level commands at 10 Hz drive the walk-these-ways gait policy on the Go1. A backdoor attack targets the VLM's decision.</desc>
+            <defs><marker id="ga" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+            <text x="16" y="22" class="glabel">Sensing</text><text x="196" y="22" class="glabel">Mapping and perception</text><text x="446" y="22" class="glabel">Decision</text><text x="606" y="22" class="glabel">Execution</text>
+            <rect class="box" x="16" y="40" width="150" height="54" rx="3"/><text x="28" y="63">Velodyne VLP-16</text><text x="28" y="81" class="sub">3D point cloud, 15 Hz</text>
+            <rect class="box" x="16" y="250" width="150" height="54" rx="3"/><text x="28" y="273">RealSense D435i</text><text x="28" y="291" class="sub">RGB-D images</text>
+            <rect class="box" x="196" y="40" width="210" height="54" rx="3"/><text x="208" y="63">ICP SLAM</text><text x="208" y="81" class="sub">pose x, y, yaw</text>
+            <rect class="box" x="196" y="112" width="210" height="72" rx="3"/><text x="208" y="135">Occupancy grid, 5 cm cells</text><text x="208" y="153" class="sub">+ exploration heatmap</text><text x="208" y="171" class="sub">→ 321 × 321 map image</text>
+            <rect class="box" x="196" y="250" width="210" height="54" rx="3"/><text x="208" y="273">YOLO-World detection</text><text x="208" y="291" class="sub">boxes + depth</text>
+            <rect class="box" x="196" y="320" width="210" height="54" rx="3"/><text x="208" y="343">Object memory</text><text x="208" y="361" class="sub">→ semantic text for the VLM</text>
+            <rect class="box key" x="436" y="150" width="150" height="96" rx="3"/><text x="448" y="174">VLM (Qwen3, 32B)</text><text x="448" y="194" class="sub">picks the next (x, y)</text><text x="448" y="211" class="sub">from map, objects</text><text x="448" y="228" class="sub">and instructions</text>
+            <rect class="box hot" x="436" y="300" width="150" height="54" rx="3"/><text x="448" y="323">Backdoor attack</text><text x="448" y="341" class="sub">hijacks the VLM's choice</text>
+            <rect class="box" x="606" y="40" width="140" height="54" rx="3"/><text x="618" y="63">A* planner</text><text x="618" y="81" class="sub">replans on drift</text>
+            <rect class="box" x="606" y="130" width="140" height="54" rx="3"/><text x="618" y="153">Commands, 10 Hz</text><text x="618" y="171" class="sub">forward, curve, stop</text>
+            <rect class="box" x="606" y="220" width="140" height="54" rx="3"/><text x="618" y="243">RL gait policy</text><text x="618" y="261" class="sub">walk-these-ways, 50 Hz</text>
+            <rect class="box" x="606" y="310" width="140" height="54" rx="3"/><text x="618" y="333">Unitree Go1</text><text x="618" y="351" class="sub">12 joint targets</text>
+            <path class="wire" d="M166 67H196" marker-end="url(#ga)"/>
+            <path class="wire" d="M176 67V148H196" marker-end="url(#ga)"/>
+            <path class="wire" d="M166 277H196" marker-end="url(#ga)"/>
+            <path class="wire" d="M301 304V320" marker-end="url(#ga)"/>
+            <path class="wire" d="M406 67H420V218" />
+            <path class="wire" d="M406 148H420" />
+            <path class="wire" d="M406 186H436" marker-end="url(#ga)"/>
+            <path class="wire" d="M406 347H420V222H436" marker-end="url(#ga)"/>
+            <path class="wire attack" d="M511 300V246" marker-end="url(#ga)"/>
+            <path class="wire" d="M586 186H596V67H606" marker-end="url(#ga)"/>
+            <path class="wire" d="M676 94V130" marker-end="url(#ga)"/>
+            <path class="wire" d="M676 184V220" marker-end="url(#ga)"/>
+            <path class="wire" d="M676 274V310" marker-end="url(#ga)"/>
+          </svg>
+          <figcaption><span class="source ill">Illustration</span> The system as I built it. The lower layers check geometry, never intent, so a corrupted goal from the VLM is executed faithfully.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="article" aria-labelledby="go1-eval">
+      <h2 id="go1-eval">Evaluation</h2>
+      <div>
+        <p>Navigation experiments measured task completion and completion time across trials with randomized starting positions and headings on the physical robot. Security experiments tested whether an attack on the VLM could make the robot abandon its task for an attacker-chosen target.</p>
+        <p><strong>Why it matters.</strong> A robot can execute a route well while following the wrong high-level instruction. Evaluating an autonomy stack means examining the whole chain from perception to action, not only whether the legs walk.</p>
+        <p>A Gazebo Harmonic and ROS 2 Jazzy replica of the full stack lets the same attacks run repeatedly and headlessly.</p>
+      </div>
+    </section>
+
+    <section class="article" aria-labelledby="go1-credit">
+      <h2 id="go1-credit">Built on</h2>
+      <div>
+        <p>The gait policy is the open-source <a href="https://github.com/Improbable-AI/walk-these-ways">walk-these-ways</a> controller by Margolis and Agrawal, deployed with my own changes for this robot and command interface.</p>
+      </div>
+    </section>
+
+    <nav class="next-project" aria-label="More projects"><a href="../index.html#work">Back to all research</a><a href="d1-arm.html">Next: Six-joint arm motion planning</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Shivayogi Akki. Figures are labeled as simulation replays, physical-robot recordings, illustrations or mock data.</p><a href="#main">Back to top</a></div>
+  </footer>
+</body>
+</html>

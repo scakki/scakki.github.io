@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>rolac_viz, Shivayogi Akki</title>
+  <meta name="description" content="rolac_viz: live browser dashboards for the Unitree D1 arm and Go2 quadruped, with joint noise metrics, 3D models, LiDAR, camera, and CSV record and replay.">
+  <link rel="canonical" href="https://scakki.github.io/projects/rolac-viz.html">
+  <meta property="og:title" content="rolac_viz">
+  <meta property="og:description" content="rolac_viz: live browser dashboards for the Unitree D1 arm and Go2 quadruped, with joint noise metrics, 3D models, LiDAR, camera, and CSV record and replay.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Shivayogi Akki</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" title="Switch to dark mode" hidden>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8.5 8.5 0 1 0 20 14Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Dark</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../index.html#work">All research</a></p>
+
+    <header class="project-head">
+      <div>
+        <h1>rolac_viz: live robot telemetry in the browser</h1>
+        <p class="lede">Dashboards that show what the D1 arm and Go2 quadruped are actually doing while you work with them, and let you record a session and replay it later.</p>
+      </div>
+      <dl class="facts">
+        <dt>When</dt><dd>2026, RoLAC Lab</dd>
+        <dt>Setting</dt><dd>Unitree D1 arm and Go2 quadruped, Ubuntu 24.04</dd>
+        <dt>Stack</dt><dd>C++ (unitree_sdk2, DDS), Python (aiohttp, NumPy), three.js</dd>
+        <dt>How</dt><dd>Designed and built by me as a lab tool, with AI-assisted coding</dd>
+      </dl>
+    </header>
+
+    <figure class="plate">
+      <video data-loop muted playsinline preload="none" width="1120" height="666" poster="../assets/media/rolacviz/rolacviz-d1-mock.jpg" src="../assets/media/rolacviz/rolacviz-d1-mock.mp4" aria-label="The rolac_viz D1 page: a 3D arm model, end-effector pose, arm status and a per-joint table with noise metrics, updating live."></video>
+      <figcaption><span class="source mock">Mock data, no robot</span> The D1 page running in the app's built-in mock mode, recorded for this site. With an arm connected, the same page shows its reported joint angles.</figcaption>
+    </figure>
+
+    <section class="article" aria-labelledby="rv-why">
+      <h2 id="rv-why">Why</h2>
+      <div>
+        <p>When a controller misbehaves on hardware, the first question is whether the robot, the network or the code is at fault. rolac_viz puts the evidence on one page: per-joint servo noise and jitter for the arm, IMU, foot pressure, LiDAR and camera for the quadruped, and message-rate statistics that separate network problems from motor problems.</p>
+      </div>
+    </section>
+
+    <section class="article" aria-labelledby="rv-arch">
+      <h2 id="rv-arch">Architecture</h2>
+      <div>
+        <figure class="plate" style="margin-bottom:20px">
+          <svg class="diagram" viewBox="0 0 760 110" role="img" aria-labelledby="rv-t">
+            <title id="rv-t">Robot over DDS to a C++ bridge, JSON lines to a Python app, WebSocket to the browser</title>
+            <defs><marker id="ra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+            <rect class="box" x="4" y="22" width="130" height="66" rx="3"/><text x="16" y="48">Robot</text><text x="16" y="68" class="sub">D1 arm or Go2</text>
+            <rect class="box key" x="194" y="22" width="150" height="66" rx="3"/><text x="206" y="48">C++ bridge</text><text x="206" y="68" class="sub">unitree_sdk2 reader</text>
+            <rect class="box key" x="404" y="22" width="160" height="66" rx="3"/><text x="416" y="48">Python app</text><text x="416" y="68" class="sub">metrics, recorder, hub</text>
+            <rect class="box" x="624" y="22" width="132" height="66" rx="3"/><text x="636" y="48">Browser</text><text x="636" y="68" class="sub">three.js pages</text>
+            <path class="wire" d="M134 55H194" marker-end="url(#ra)"/><text x="146" y="46" class="sub">DDS</text>
+            <path class="wire" d="M344 55H404" marker-end="url(#ra)"/><text x="350" y="46" class="sub">JSON lines</text>
+            <path class="wire" d="M564 55H624" marker-end="url(#ra)"/><text x="568" y="46" class="sub">WebSocket</text>
+          </svg>
+          <figcaption><span class="source ill">Illustration</span> One small bridge per robot reads the SDK; the Python app starts it, computes metrics and serves the pages.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>D1 arm:</strong> joint angles and range, end-effector pose from forward kinematics, a 3D model built from the arm's meshes, and tracking against a loaded desired trajectory.</li>
+          <li><strong>Servo noise that ignores motion:</strong> noise σ is computed from the third difference of each joint signal, which cancels smooth motion, plus the share of energy above 2 Hz to catch buzz. Each joint is badged steady, noisy or jittery.</li>
+          <li><strong>Go2 quadruped:</strong> joints, IMU, foot pressure, battery, front camera and LiDAR point cloud in one 3D view, each switchable.</li>
+          <li><strong>Record and replay:</strong> the server records at the full sample rate to CSV, and the same page replays a recording later.</li>
+        </ul>
+      </div>
+    </section>
+
+    <figure class="plate">
+      <img src="../assets/media/rolacviz/rolacviz-go2-mock.jpg" width="1280" height="760" loading="lazy" alt="The rolac_viz Go2 page: a 3D view of the quadruped with a LiDAR point cloud, a front camera panel, and IMU roll and pitch plots.">
+      <figcaption><span class="source mock">Mock data, no robot</span> The Go2 page in mock mode.</figcaption>
+    </figure>
+
+    <nav class="next-project" aria-label="More projects"><a href="../index.html#work">Back to all research</a><a href="go1-vlm-navigation.html">Next: VLM-guided navigation</a></nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Shivayogi Akki. Figures are labeled as simulation replays, physical-robot recordings, illustrations or mock data.</p><a href="#main">Back to top</a></div>
+  </footer>
+</body>
+</html>
