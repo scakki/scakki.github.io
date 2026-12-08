@@ -179,25 +179,28 @@
     <section class="section wrap" id="background" aria-labelledby="bg-title">
       <div class="section-head"><h2 id="bg-title">Background</h2></div>
       <div class="about">
+        <p class="about-lead">I'm a Ph.D. candidate in Electrical and Computer Engineering at Binghamton University, working in the RoLAC Lab, after earlier doctoral research at Michigan Technological University.</p>
         <div class="prose">
-          <p>I'm a Ph.D. candidate in Electrical and Computer Engineering at Binghamton University, working in the RoLAC Lab, after earlier doctoral research at Michigan Technological University.</p>
           <p>My path runs from mechanical engineering through mechatronics to learning-based control, so I tend to start from the machine: its dynamics, actuator limits and contact, then the learning problem on top.</p>
           <p>Day to day that means writing MuJoCo environments and reward ledgers, running seed and parameter sweeps on a Slurm cluster, auditing results before believing them, and bringing controllers to Unitree hardware.</p>
         </div>
-        <div>
-          <h3 class="subhead">Education</h3>
-          <ol class="timeline">
-            <li><span>Expected May 2028</span><div><strong>Ph.D., Electrical and Computer Engineering</strong><small>Binghamton University, SUNY. Prior doctoral research at Michigan Technological University.</small></div></li>
-            <li><span>2022–2023</span><div><strong>M.S., Mechatronics, Robotics and Automation</strong><small>Michigan Technological University</small></div></li>
-            <li><span>2017–2021</span><div><strong>B.S., Mechanical Engineering</strong><small>Visveswaraya Technological University, JSSATE</small></div></li>
-          </ol>
-        </div>
       </div>
-      <div class="toolkit">
-        <div><h3>Learning and control</h3><ul><li>PyTorch, Stable-Baselines3, RL Zoo</li><li>SAC, PPO, reward design</li><li>MPC, computed-torque control</li><li>Inverse kinematics, trajectory generation</li></ul></div>
-        <div><h3>Simulation and middleware</h3><ul><li>MuJoCo, Gymnasium</li><li>Isaac Gym</li><li>ROS, ROS 2, Gazebo</li><li>Unitree SDK2 / DDS</li></ul></div>
-        <div><h3>Robots and sensors</h3><ul><li>Unitree Go1, Go2, D1 arm</li><li>Velodyne VLP-16, RealSense</li><li>Jetson Nano</li><li>FANUC, Allen-Bradley PLCs</li></ul></div>
-        <div><h3>Engineering</h3><ul><li>Python, C++, MATLAB</li><li>Linux, Git, Slurm HPC</li><li>NumPy, pandas, Matplotlib</li><li>RoboGuide, RSLogix 5000</li></ul></div>
+
+      <h3 class="subhead">Education</h3>
+      <ol class="path" aria-label="Education, earliest first">
+        <li><span class="when">2017–2021</span><strong>B.S., Mechanical Engineering</strong><small>Visveswaraya Technological University, JSSATE</small></li>
+        <li><span class="when">2022–2023</span><strong>M.S., Mechatronics, Robotics and Automation</strong><small>Michigan Technological University</small></li>
+        <li class="now"><span class="when">Expected May 2028</span><strong>Ph.D., Electrical and Computer Engineering</strong><small>Binghamton University, SUNY. Prior doctoral research at Michigan Technological University.</small></li>
+      </ol>
+
+      <div class="toolkit-panel">
+        <h3 class="subhead">Toolkit</h3>
+        <div class="toolkit">
+          <div><h4>Learning and control</h4><ul><li>PyTorch, Stable-Baselines3, RL Zoo</li><li>SAC, PPO, reward design</li><li>MPC, computed-torque control</li><li>Inverse kinematics, trajectory generation</li></ul></div>
+          <div><h4>Simulation and middleware</h4><ul><li>MuJoCo, Gymnasium</li><li>Isaac Gym</li><li>ROS, ROS 2, Gazebo</li><li>Unitree SDK2 / DDS</li></ul></div>
+          <div><h4>Robots and sensors</h4><ul><li>Unitree Go1, Go2, D1 arm</li><li>Velodyne VLP-16, RealSense</li><li>Jetson Nano</li><li>FANUC, Allen-Bradley PLCs</li></ul></div>
+          <div><h4>Engineering</h4><ul><li>Python, C++, MATLAB</li><li>Linux, Git, Slurm HPC</li><li>NumPy, pandas, Matplotlib</li><li>RoboGuide, RSLogix 5000</li></ul></div>
+        </div>
       </div>
     </section>
 
